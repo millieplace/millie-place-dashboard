@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-11-27 14:12:09 KST",
+  "captured_at": "2026-11-30 10:07:03 KST",
   "source_url": "https://www.millie.co.kr/v4/millieplace",
   "slides": [
     {
@@ -7,6 +7,18 @@
       "title": "서울에만 100곳, · 오늘은 어디로 갈까요",
       "subtitle": "11월 소식 모음, 월간 밀리플레이스",
       "place_seq": "1234"
+    },
+    {
+      "image": "https://image.millie.co.kr/service/hero_banner/6b08e6bd39bc0.jpg",
+      "title": "동네한바퀴 인터뷰 · 밤송이 같은 꼬리",
+      "subtitle": "커피와 책과 강아지, 용인 마론테일",
+      "place_seq": "1239"
+    },
+    {
+      "image": "https://image.millie.co.kr/service/hero_banner/6b08e72e7d26f.jpg",
+      "title": "동네한바퀴 인터뷰 · 가로수길의 대나무 숲",
+      "subtitle": "시선을 붙잡는 창가, 르사이트",
+      "place_seq": null
     },
     {
       "image": "https://image.millie.co.kr/service/hero_banner/6afd689a97164.jpg",
@@ -19,18 +31,6 @@
       "title": "동네한바퀴 인터뷰 · 하루의 작은 항구",
       "subtitle": "호주 커피와 한옥 뷰, 대구 하버커피",
       "place_seq": "1208"
-    },
-    {
-      "image": "https://image.millie.co.kr/service/hero_banner/6ae42b3098ce3.jpg",
-      "title": "영감이 필요한 날, · 공명으로 오세요",
-      "subtitle": "밀리플레이스의 새로운 공간을 소개해요",
-      "place_seq": "1231"
-    },
-    {
-      "image": "https://image.millie.co.kr/service/hero_banner/6ac928f95a5fd.jpg",
-      "title": "새로운 밀리플레이스 · 확인하고 선물 받으세요",
-      "subtitle": "책 읽기 좋은 카페 가배도 삼행시 이벤트",
-      "place_seq": "1222"
     }
   ],
   "error": null
