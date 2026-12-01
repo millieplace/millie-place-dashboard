@@ -36,6 +36,9 @@ CHARTS = {
     "daily_store_staff": 3612,
 }
 
+# 대시보드에서 쓰지 않는 차트 (직원확인 제외 결정, 2026-10) — 수집 시간·지연 방지를 위해 건너뜀
+SKIP_KEYS = {"staff_verifications", "daily_store_staff"}
+
 # 사람이 읽을 한글 라벨 (웹페이지에서 그대로 사용)
 LABELS = {
     "uv": "UV",
@@ -486,11 +489,26 @@ def main():
         print(f"⚠️  백필 모드: 기간을 '{backfill_range}' 로 강제 지정해서 가져옵니다.")
 
     for key, chart_id in CHARTS.items():
+        if key in SKIP_KEYS:
+            print(f"[{LABELS[key]}] 사용하지 않는 차트라 건너뜀")
+            continue
         print(f"[{LABELS[key]}] 차트({chart_id}) 데이터 가져오는 중...")
         try:
-            data_rows, metric_guess = fetch_chart_data(
-                session, access_token, csrf_token, chart_id, time_range_override=backfill_range
-            )
+            try:
+                data_rows, metric_guess = fetch_chart_data(
+                    session, access_token, csrf_token, chart_id, time_range_override=backfill_range
+                )
+            except requests.HTTPError as he:
+                # 수집이 길어져 로그인이 만료된 경우: 다시 로그인 후 한 번 더 시도
+                if he.response is not None and he.response.status_code == 401:
+                    print("  ↳ 로그인 만료(401) — 다시 로그인 후 재시도", file=sys.stderr)
+                    access_token = get_access_token(session, username, password)
+                    csrf_token = get_csrf_token(session, access_token)
+                    data_rows, metric_guess = fetch_chart_data(
+                        session, access_token, csrf_token, chart_id, time_range_override=backfill_range
+                    )
+                else:
+                    raise
             summary = summarize_rows(data_rows, metric_guess)
 
             if key == "daily_store_uv" and data_rows and "회원수(유니크)" in data_rows[0]:
