@@ -1,7 +1,19 @@
 {
-  "captured_at": "2026-12-02 09:37:25 KST",
+  "captured_at": "2026-12-03 09:53:44 KST",
   "source_url": "https://www.millie.co.kr/v4/millieplace",
   "slides": [
+    {
+      "image": "https://image.millie.co.kr/service/hero_banner/6afd68fa8226c.jpg",
+      "title": "동네한바퀴 인터뷰 · 하루의 작은 항구",
+      "subtitle": "호주 커피와 한옥 뷰, 대구 하버커피",
+      "place_seq": "1208"
+    },
+    {
+      "image": "https://image.millie.co.kr/service/hero_banner/6afd689a97164.jpg",
+      "title": "동네한바퀴 인터뷰 · 직접 읽고 손으로 쓴",
+      "subtitle": "추천 카드가 있는 서귀포 솜양책방",
+      "place_seq": "1217"
+    },
     {
       "image": "https://image.millie.co.kr/service/hero_banner/6b08e72e7d26f.jpg",
       "title": "동네한바퀴 인터뷰 · 가로수길의 대나무 숲",
@@ -13,18 +25,6 @@
       "title": "동네한바퀴 인터뷰 · 밤송이 같은 꼬리",
       "subtitle": "커피와 책과 강아지, 용인 마론테일",
       "place_seq": "1239"
-    },
-    {
-      "image": "https://image.millie.co.kr/service/hero_banner/6afd689a97164.jpg",
-      "title": "동네한바퀴 인터뷰 · 직접 읽고 손으로 쓴",
-      "subtitle": "추천 카드가 있는 서귀포 솜양책방",
-      "place_seq": "1217"
-    },
-    {
-      "image": "https://image.millie.co.kr/service/hero_banner/6afd68fa8226c.jpg",
-      "title": "동네한바퀴 인터뷰 · 하루의 작은 항구",
-      "subtitle": "호주 커피와 한옥 뷰, 대구 하버커피",
-      "place_seq": "1208"
     }
   ],
   "error": null
