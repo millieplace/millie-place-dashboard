@@ -1,30 +1,30 @@
 {
-  "captured_at": "2026-12-04 09:39:06 KST",
+  "captured_at": "2026-12-07 09:17:59 KST",
   "source_url": "https://www.millie.co.kr/v4/millieplace",
   "slides": [
     {
-      "image": "https://image.millie.co.kr/service/hero_banner/6afd68fa8226c.jpg",
-      "title": "동네한바퀴 인터뷰 · 하루의 작은 항구",
-      "subtitle": "호주 커피와 한옥 뷰, 대구 하버커피",
-      "place_seq": "1208"
+      "image": "https://image.millie.co.kr/service/hero_banner/6b1264775735d.jpg",
+      "title": "동네한바퀴 인터뷰 · 그냥이 어디 있어?",
+      "subtitle": "좋아하는 이유를 찾는 춘천 라이키",
+      "place_seq": "1254"
     },
     {
-      "image": "https://image.millie.co.kr/service/hero_banner/6afd689a97164.jpg",
-      "title": "동네한바퀴 인터뷰 · 직접 읽고 손으로 쓴",
-      "subtitle": "추천 카드가 있는 서귀포 솜양책방",
-      "place_seq": "1217"
-    },
-    {
-      "image": "https://image.millie.co.kr/service/hero_banner/6b08e72e7d26f.jpg",
-      "title": "동네한바퀴 인터뷰 · 가로수길의 대나무 숲",
-      "subtitle": "시선을 붙잡는 창가, 르사이트",
-      "place_seq": "1238"
+      "image": "https://image.millie.co.kr/service/hero_banner/6b1264f9628ad.jpg",
+      "title": "동네한바퀴 인터뷰 · 모든 처음은 초고예요",
+      "subtitle": "12월엔 1주년 전시, 대구 초고록",
+      "place_seq": "1257"
     },
     {
       "image": "https://image.millie.co.kr/service/hero_banner/6b08e6bd39bc0.jpg",
       "title": "동네한바퀴 인터뷰 · 밤송이 같은 꼬리",
       "subtitle": "커피와 책과 강아지, 용인 마론테일",
       "place_seq": "1239"
+    },
+    {
+      "image": "https://image.millie.co.kr/service/hero_banner/6b08e72e7d26f.jpg",
+      "title": "동네한바퀴 인터뷰 · 가로수길의 대나무 숲",
+      "subtitle": "시선을 붙잡는 창가, 르사이트",
+      "place_seq": "1238"
     }
   ],
   "error": null

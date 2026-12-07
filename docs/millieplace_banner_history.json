@@ -460,6 +460,14 @@
         "https://image.millie.co.kr/service/hero_banner/6b08e72e7d26f.jpg",
         "https://image.millie.co.kr/service/hero_banner/6b08e6bd39bc0.jpg"
       ]
+    },
+    "2026-12-07": {
+      "images": [
+        "https://image.millie.co.kr/service/hero_banner/6b1264775735d.jpg",
+        "https://image.millie.co.kr/service/hero_banner/6b1264f9628ad.jpg",
+        "https://image.millie.co.kr/service/hero_banner/6b08e6bd39bc0.jpg",
+        "https://image.millie.co.kr/service/hero_banner/6b08e72e7d26f.jpg"
+      ]
     }
   },
   "meta": {
@@ -662,6 +670,16 @@
       "title": "동네한바퀴 인터뷰 · 가로수길의 대나무 숲",
       "subtitle": "시선을 붙잡는 창가, 르사이트",
       "place_seq": "1238"
+    },
+    "https://image.millie.co.kr/service/hero_banner/6b1264775735d.jpg": {
+      "title": "동네한바퀴 인터뷰 · 그냥이 어디 있어?",
+      "subtitle": "좋아하는 이유를 찾는 춘천 라이키",
+      "place_seq": "1254"
+    },
+    "https://image.millie.co.kr/service/hero_banner/6b1264f9628ad.jpg": {
+      "title": "동네한바퀴 인터뷰 · 모든 처음은 초고예요",
+      "subtitle": "12월엔 1주년 전시, 대구 초고록",
+      "place_seq": "1257"
     }
   }
 }
