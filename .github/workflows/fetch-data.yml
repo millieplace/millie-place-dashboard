@@ -25,13 +25,17 @@ jobs:
       - name: 저장소 체크아웃
         uses: actions/checkout@v4
 
+      # setup-python은 Python을 설치 프로그램으로 깔기 때문에, 관리자 권한이 없는 러너 서비스 계정에서는 실패한다.
+      # uv는 설치 프로그램 없이 Python을 내려받아 .venv를 만들고, 이후 단계의 python이 그 환경을 쓰게 한다.
       - name: Python 설정
-        uses: actions/setup-python@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: "latest-known"
           python-version: "3.11"
+          activate-environment: true
 
       - name: 패키지 설치
-        run: pip install -r requirements.txt
+        run: uv pip install -r requirements.txt
 
       - name: Playwright 브라우저 설치 (밀리플레이스 메인 배너 스크래핑용)
         run: python -m playwright install chromium
