@@ -2,8 +2,8 @@ name: Fetch Millie Place Data
 
 on:
   schedule:
-    # 매일 08:00 KST (= 23:00 UTC 전날) 실행
-    - cron: "0 23 * * *"
+    # 매일 10:10 KST (= 01:10 UTC) 실행
+    - cron: "10 1 * * *"
   workflow_dispatch:
     inputs:
       backfill_time_range:
