@@ -17,6 +17,10 @@ permissions:
 jobs:
   fetch:
     runs-on: self-hosted
+    env:
+      # Windows 기본 실행 정책(Restricted)에서는 러너가 만드는 .ps1 스크립트가 막힌다.
+      # PC 설정을 바꾸지 않고, 이 작업이 띄우는 PowerShell에만 로컬 스크립트 실행을 허용한다.
+      PSExecutionPolicyPreference: RemoteSigned
     steps:
       - name: 저장소 체크아웃
         uses: actions/checkout@v4
