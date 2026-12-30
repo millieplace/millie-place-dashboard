@@ -5,6 +5,8 @@
 const StoreFinder = (() => {
   const PAGE = 24;
   const DAY = 86400000;
+  // 매장명이 바뀐 곳: 예전 이름(지난 데이터) → 지금 엑셀 이름
+  const RENAMED = { "인크커피 하남미사 1호점": "인크커피 하남점" };
   const state = { q: "", status: "active", sido: "", hub: "", type: "", mood: "", cap: 0, flag: "", sort: "clicks", view: "card", shown: PAGE };
   let stores = null, updatedAt = "", loading = null, contacts = null, lockReady = false;
 
@@ -291,7 +293,10 @@ const StoreFinder = (() => {
       const link = e.target.closest("[data-sf-name],[data-sf-code]");
       if (!link) return;
       if (link.dataset.sfCode) open(s => s.code === link.dataset.sfCode);
-      else open(s => s.name.trim() === link.dataset.sfName.trim());
+      else {
+        const name = link.dataset.sfName.trim();
+        open(s => s.name.trim() === (RENAMED[name] || name));
+      }
     });
     area.addEventListener("click", e => {
       const t = e.target.closest("[data-sf-flag],[data-sf-view],[data-sf-more]");
