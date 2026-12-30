@@ -234,6 +234,12 @@ def fetch_chart_data(
             # 잘리는 것을 방지하기 위해 넉넉하게 override
             q["row_limit"] = max(int(q.get("row_limit") or 0), 100000)
 
+    # 매장별 일별 UV는 2026-10-26부터 조회 한도(50,000행)를 넘었다. 그 뒤로 방문이 1명인 행이 잘리고,
+    # 지난 날짜까지 잘린 값으로 덮어써졌다. 이 차트만 한도를 10만 행으로 올려 전체를 받는다.
+    if chart_id == CHARTS["daily_store_uv"]:
+        for q in query_context.get("queries", []):
+            q["row_limit"] = max(int(q.get("row_limit") or 0), 100000)
+
     # VPN 순간 끊김·서버 지연에 대비해 최대 3회 재시도
     import time
     last_err = None
