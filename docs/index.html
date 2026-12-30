@@ -666,21 +666,31 @@
   const METRIC_ORDER = ["uv", "benefit_claims", "staff_verifications"].filter(k => !(EXCLUDE_STAFF && k === "staff_verifications"));
   const STORE_KEY = "store_breakdown";
 
+  // 2027년 월 목표는 확정 전이라 우선 2026년 12월 목표를 그대로 넣었다. 정해지면 월별 숫자만 고치면 된다.
   const KPI_TARGETS = {
     uv: {
       "2026-01": 50000, "2026-02": 50000, "2026-03": 50000, "2026-04": 50000,
       "2026-05": 50000, "2026-06": 50000, "2026-07": 30000, "2026-08": 35000,
       "2026-09": 40000, "2026-10": 45000, "2026-11": 50000, "2026-12": 50000,
+      "2027-01": 50000, "2027-02": 50000, "2027-03": 50000, "2027-04": 50000,
+      "2027-05": 50000, "2027-06": 50000, "2027-07": 50000, "2027-08": 50000,
+      "2027-09": 50000, "2027-10": 50000, "2027-11": 50000, "2027-12": 50000,
     },
     benefit_claims: {
       "2026-01": 5000, "2026-02": 5000, "2026-03": 5000, "2026-04": 5000,
       "2026-05": 5000, "2026-06": 5000, "2026-07": 3000, "2026-08": 3500,
       "2026-09": 4000, "2026-10": 4500, "2026-11": 5000, "2026-12": 5000,
+      "2027-01": 5000, "2027-02": 5000, "2027-03": 5000, "2027-04": 5000,
+      "2027-05": 5000, "2027-06": 5000, "2027-07": 5000, "2027-08": 5000,
+      "2027-09": 5000, "2027-10": 5000, "2027-11": 5000, "2027-12": 5000,
     },
     staff_verifications: {
       "2026-01": 6300, "2026-02": 6300, "2026-03": 6300, "2026-04": 6300,
       "2026-05": 6300, "2026-06": 6300, "2026-07": 2700, "2026-08": 3150,
       "2026-09": 3600, "2026-10": 4050, "2026-11": 4500, "2026-12": 4500,
+      "2027-01": 4500, "2027-02": 4500, "2027-03": 4500, "2027-04": 4500,
+      "2027-05": 4500, "2027-06": 4500, "2027-07": 4500, "2027-08": 4500,
+      "2027-09": 4500, "2027-10": 4500, "2027-11": 4500, "2027-12": 4500,
     },
   };
 
@@ -932,16 +942,9 @@
     return { cumulativeTarget, cumulativeActual, achievement, annualTarget, monthsElapsed: elapsed.length };
   }
 
-  function renderKpiTable(key) {
-    const m = METRICS_DATA[key];
-    const color = COLORS[key];
-    const rows = buildKpiRows(key);
+  function renderKpiYearTable(year, rows) {
     const ytd = computeYtdSummary(rows);
     return `
-      <div class="section-card">
-        <div class="section-head">
-          <h2><span class="kpi-dot" style="background:${color}; display:inline-block; margin-right:6px;"></span>${m ? m.label : key} 목표 Tracking</h2>
-        </div>
         <table class="rank-table">
           <thead>
             <tr>
@@ -960,7 +963,7 @@
                 <td class="rank-val">${changeText(r.yoyDelta)}</td>
               </tr>`).join("")}
             <tr class="highlight">
-              <td><b>2026년 누적(YTD, ${ytd.monthsElapsed}개월)</b></td>
+              <td><b>${year}년 누적(YTD, ${ytd.monthsElapsed}개월)</b></td>
               <td class="rank-val"><b>${fmt(ytd.cumulativeTarget)}</b></td>
               <td class="rank-val"><b>${fmt(ytd.cumulativeActual)}</b></td>
               <td class="rank-val">${achievementBadge(ytd.achievement)}</td>
@@ -969,7 +972,32 @@
             </tr>
           </tbody>
         </table>
-        <div class="kpi-sub" style="margin-top:8px;">참고: 2026년 연간 목표 총합 ${fmt(ytd.annualTarget)}건</div>
+        <div class="kpi-sub" style="margin-top:8px;">참고: ${year}년 연간 목표 총합 ${fmt(ytd.annualTarget)}건</div>`;
+  }
+
+  // 표는 연도별로 나눈다. 실적이 들어온 가장 최근 연도를 펼쳐 보여 주고, 지난 연도는 아래에 접어 둔다.
+  function renderKpiTable(key) {
+    const m = METRICS_DATA[key];
+    const color = COLORS[key];
+    const rowsByYear = {};
+    buildKpiRows(key).forEach(r => {
+      const y = r.month.slice(0, 4);
+      (rowsByYear[y] = rowsByYear[y] || []).push(r);
+    });
+    const allYears = Object.keys(rowsByYear).sort();
+    const years = allYears.filter(y => rowsByYear[y].some(r => r.hasActual)).reverse();
+    if (!years.length) years.push(allYears[0]);
+    return `
+      <div class="section-card">
+        <div class="section-head">
+          <h2><span class="kpi-dot" style="background:${color}; display:inline-block; margin-right:6px;"></span>${m ? m.label : key} 목표 Tracking</h2>
+        </div>
+        ${renderKpiYearTable(years[0], rowsByYear[years[0]])}
+        ${years.slice(1).map(y => `
+        <details style="margin-top:14px;">
+          <summary class="kpi-sub" style="cursor:pointer;">${y}년 표 보기</summary>
+          <div style="margin-top:8px;">${renderKpiYearTable(y, rowsByYear[y])}</div>
+        </details>`).join("")}
       </div>`;
   }
 
