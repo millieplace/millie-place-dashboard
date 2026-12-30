@@ -540,6 +540,14 @@
         "https://image.millie.co.kr/service/hero_banner/6b1b96b9ec7a9.jpg",
         "https://image.millie.co.kr/service/hero_banner/6b23549697af1.jpg"
       ]
+    },
+    "2026-12-30": {
+      "images": [
+        "https://image.millie.co.kr/service/hero_banner/6b2354e86acfa.jpg",
+        "https://image.millie.co.kr/service/hero_banner/6b23549697af1.jpg",
+        "https://image.millie.co.kr/service/hero_banner/6b30a3670a72a.jpg",
+        "https://image.millie.co.kr/service/hero_banner/6b30a3b055b3a.jpg"
+      ]
     }
   },
   "meta": {
@@ -772,6 +780,16 @@
       "title": "동네한바퀴 인터뷰 · 책 옆엔 묵향",
       "subtitle": "묵향 블렌드를 볶는 부산 류이즈 커피바",
       "place_seq": "1281"
+    },
+    "https://image.millie.co.kr/service/hero_banner/6b30a3670a72a.jpg": {
+      "title": "동네한바퀴 인터뷰 · 선장이 제일 초보예요",
+      "subtitle": "베테랑 선원들이 지키는 동묘 해일로",
+      "place_seq": "1269"
+    },
+    "https://image.millie.co.kr/service/hero_banner/6b30a3b055b3a.jpg": {
+      "title": "동네한바퀴 인터뷰 · 책은 그다음이에요",
+      "subtitle": "삶이 먼저인 개포동 송커피 책공간",
+      "place_seq": "1180"
     }
   }
 }

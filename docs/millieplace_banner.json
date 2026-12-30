@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-27 14:23:58 KST",
+  "captured_at": "2026-12-30 19:57:12 KST",
   "source_url": "https://www.millie.co.kr/v4/millieplace",
   "slides": [
     {
@@ -9,22 +9,22 @@
       "place_seq": "1281"
     },
     {
-      "image": "https://image.millie.co.kr/service/hero_banner/6b1b96911c590.jpg",
-      "title": "동네한바퀴 인터뷰 · 성탄절엔 문 열어둬요",
-      "subtitle": "웰컴 드링크 나누는 성내동 하우스 오플비",
-      "place_seq": "1266"
-    },
-    {
-      "image": "https://image.millie.co.kr/service/hero_banner/6b1b96b9ec7a9.jpg",
-      "title": "동네한바퀴 인터뷰 · 이달의 영화를 읽어요",
-      "subtitle": "원작부터 소품까지 차린 화양동 여가시간",
-      "place_seq": "1256"
-    },
-    {
       "image": "https://image.millie.co.kr/service/hero_banner/6b23549697af1.jpg",
       "title": "동네한바퀴 인터뷰 · 폰도 상자에서 쉬어요",
       "subtitle": "책과 일기만 남는 강릉 명경지수",
       "place_seq": "1274"
+    },
+    {
+      "image": "https://image.millie.co.kr/service/hero_banner/6b30a3670a72a.jpg",
+      "title": "동네한바퀴 인터뷰 · 선장이 제일 초보예요",
+      "subtitle": "베테랑 선원들이 지키는 동묘 해일로",
+      "place_seq": "1269"
+    },
+    {
+      "image": "https://image.millie.co.kr/service/hero_banner/6b30a3b055b3a.jpg",
+      "title": "동네한바퀴 인터뷰 · 책은 그다음이에요",
+      "subtitle": "삶이 먼저인 개포동 송커피 책공간",
+      "place_seq": "1180"
     }
   ],
   "error": null
